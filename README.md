@@ -5,7 +5,7 @@
 | 資料夾 | 內容 | 作品集 |
 |---|---|---|
 | `tx_hedge_study/` | 台股選股組合加上台指期空單的 beta 避險回測 | 第 3–6 頁 |
-| `tsmc_tx_study/` | 多台積電期貨、空台指期的盤中與隔夜相對報酬 | 第 8 頁 |
+| `tsmc_tx_study/` | 台積電期貨與台指期的 beta 避險價差 | 第 8 頁 |
 
 ## 執行
 
@@ -18,7 +18,7 @@ cd tx_hedge_study
 python run_study.py      # 約 1 分鐘
 
 cd ../tsmc_tx_study
-python study.py          # 數秒
+python spread.py         # 數秒
 ```
 
 `output/` 內已有結果，重新執行會覆寫。圖表的中文字型依序嘗試 Microsoft JhengHei、PingFang TC、Noto Sans CJK TC。

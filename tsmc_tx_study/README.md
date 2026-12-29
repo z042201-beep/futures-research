@@ -1,20 +1,23 @@
-# 台積電期貨（CDF）與台指期（TX）的相對報酬
+# 台積電期貨（CDF）與台指期（TX）的價差
 
-原始規則：每日開盤做多 CDF、放空 TX，收盤平倉。對沖比例為過去 60 日盤中報酬的迴歸 beta。規則在看結果前固定。
+作品集第 8 頁。`spread.py` 用 beta 避險後的殘差判斷價差偏離，規則見 `研究設計_價差.md`。
 
-## 初版之後的修正
+`study.py` 提供資料讀取、近月合約與 beta 估計。其中也保留先前「每天固定方向做多 CDF、放空 TX」的檢驗；作品集已改用價差研究，不再採用那組結果。
 
-1. 隔夜與收盤到收盤報酬改用同一合約計算，避免換月價差。
-2. 除息日把 CDF 買方的現金股利權益數調整加回報酬。
-3. 近月合約取當日有成交的最近月份，涵蓋 2023 年 1 月結算日順延。
-4. 成本依各日適用的最小跳動單位估計：每腳每邊半跳，加計期交稅，不含手續費。
-5. 以相同規則延伸到 2026/12/28，檢查 2024–2025 年的隔夜現象。
+## 執行
 
-## 資料與輸出
+資料已附在 `data/`，執行時不需要網路或 API 金鑰。
 
-- `data/TX.csv`、`data/CDF.csv`、`data/div_2330.csv`：FinMind 資料。刪除後重新執行會自動下載。
-- `output/summary.csv`：各期間統計（作品集表 8）。`overnight_orig` 為初版算法，`overnight_same` 只修正換月，`overnight` 再補回股利。
-- `output/yearly.csv`：逐年統計（作品集圖 4）。
-- `output/daily.csv`、`output/info.json`：每日序列與其餘統計。
+```bash
+python spread.py
+```
 
-t 值使用一般標準誤。報酬以多方名目金額為分母，未處理整數口數與保證金。
+## 輸出
+
+- `output/spread_summary.csv`：樣本內、樣本外、全期，以及門檻 1.5 與 2.5 的穩健性
+- `output/spread_yearly.csv`：逐年統計
+- `output/spread_trades.csv`：各筆交易
+- `output/spread_daily.csv`：每日價差、z 分數與報酬
+- `output/spread_info.json`：相關、平均 beta、半衰期與是否通過事先門檻
+
+t 值使用一般標準誤。報酬以台積電期貨名目金額為分母，未處理整數口數與保證金。
